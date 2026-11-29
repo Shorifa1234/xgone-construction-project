@@ -394,6 +394,7 @@ require_once __DIR__ . '/db.php';   // for LOC_RETENTION_DAYS
 
         <div class="features">
           <a class="feature feature-link" data-cat="ops" href="https://www.xgtech.co.uk/XGOne.html"><div class="ico">🏗</div><h3>Project Management</h3><p>Plan, schedule and track projects and tasks from start to finish.</p><span class="try">Learn more →</span></a>
+          <article class="feature" data-cat="ops"><div class="ico">🛠️</div><h3>Job Management</h3><p>Create, assign and track jobs from quote to completion.</p></article>
           <a class="feature feature-link" data-cat="people hrsales" href="https://www.xgtech.co.uk/XGOne.html"><div class="ico">👥</div><h3>Workforce Management</h3><p>Track staff, attendance, check-in/check-out and working hours.</p><span class="try">Learn more →</span></a>
           <article class="feature" data-cat="people"><div class="ico">📍</div><h3>Live GPS Tracking</h3><p>See real-time location information for your team in the field.</p><a class="try" href="#gps-demo">Try it live →</a></article>
           <a class="feature feature-link" data-cat="ops" href="https://www.xgtech.co.uk/stock_erp.html"><div class="ico">📦</div><h3>Inventory &amp; Warehouse</h3><p>Manage stock, multiple warehouses and van inventory.</p><span class="try">Learn more →</span></a>
