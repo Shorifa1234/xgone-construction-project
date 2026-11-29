@@ -340,7 +340,7 @@ require_once __DIR__ . '/db.php';   // for LOC_RETENTION_DAYS
         <div>
           <span class="pill"><img class="pill-logo" src="xgone-logo.png" alt="XGOne" width="111" height="20"> All-in-one business management platform</span>
           <h1>Take Control of Every Construction Project.<br><span>From Site to Office.</span></h1>
-          <p class="lead">Manage construction projects, site teams, labour, timesheets, job costs, materials and daily progress – all from one powerful, customisable platform.</p>
+          <p class="lead">Manage construction projects, site teams, labour, timesheets, job costs, materials and daily progress – all from one powerful, customisable construction project management software.</p>
           <p class="lead">No more disconnected systems, endless spreadsheets or missing site information. Bring your construction operations together with XGOne.</p>
           <div class="actions">
             <a class="btn" href="#contact">Arrange a Free Demo →</a>
