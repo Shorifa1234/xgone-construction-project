@@ -71,17 +71,77 @@ if (!$static && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 $industries = ['Construction', 'Property management', 'Field service', 'Engineering', 'Facilities management', 'Other'];
 require_once __DIR__ . '/db.php';   // for LOC_RETENTION_DAYS
+require_once __DIR__ . '/site.php'; // $siteUrl, $siteName, $siteDomain
+// FAQ: shown on the page and output as FAQPage structured data, so both always match
+$faqs = [
+  ['What is XGOne?', 'XGOne is an all-in-one business management platform from XGTECH Ltd. It brings projects, workforce, stock, customers, marketing and finance together in one system.'],
+  ['Who is XGOne for?', 'It is built for construction, property management, field service, engineering and facilities management businesses — especially teams split between the office, the warehouse and the field.'],
+  ['Can I use it on mobile?', 'Yes. XGOne is available on web and mobile, so your team can access it anytime, anywhere.'],
+  ['Can it be customised for my business?', 'Yes. XGOne offers custom modules so the system can fit the way your business works.'],
+  ['Is my data secure?', 'XGOne uses secure cloud hosting with daily backups to help protect your business data.'],
+  ['Which languages are supported?', 'XGOne is available in English, Arabic and additional languages.'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XGTECH Ltd | Technology That Empowers Your Business</title>
-  <meta name="description" content="XGTECH Ltd builds XGOne, an all-in-one business management platform for construction, property management, field service, engineering and facilities management businesses.">
-  <meta property="og:title" content="XGTECH Ltd | Technology That Empowers Your Business">
-  <meta property="og:description" content="Manage your people, projects, stock, customers and finances in one place with XGOne by XGTECH.">
+  <title>Construction Project Management Software | XGOne</title>
+  <meta name="description" content="XGOne is construction project management software for UK contractors. Manage projects, site teams, labour, timesheets, job costs, materials and daily progress in one place.">
+  <link rel="canonical" href="<?= $siteUrl ?>">
+  <meta name="robots" content="index, follow">
+  <meta property="og:site_name" content="<?= $siteName ?>">
+  <meta property="og:title" content="Construction Project Management Software | XGOne">
+  <meta property="og:description" content="Take control of every construction project, from site to office. Projects, site teams, labour, timesheets, job costs and materials in one platform.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="<?= $siteUrl ?>">
+  <meta property="og:image" content="<?= $siteUrl ?>dashboard1.jpeg">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="xgone-logo.png">
+  <script type="application/ld+json">
+<?= json_encode([
+  '@context' => 'https://schema.org',
+  '@graph' => [
+    [
+      '@type' => 'WebSite',
+      '@id' => $siteUrl . '#website',
+      'name' => $siteName,
+      'alternateName' => ['XGOne Construction', 'XGOne by XGTECH', $siteDomain],
+      'url' => $siteUrl,
+      'inLanguage' => 'en-GB',
+      'publisher' => ['@id' => $siteUrl . '#organization'],
+    ],
+    [
+      '@type' => 'Organization',
+      '@id' => $siteUrl . '#organization',
+      'name' => 'XGTECH Ltd',
+      'url' => 'https://www.xgtech.co.uk/',
+      'logo' => $siteUrl . 'logo-1.png',
+      'email' => 'info@xgtech.co.uk',
+      'telephone' => '+44 151 246 1103',
+    ],
+    [
+      '@type' => 'SoftwareApplication',
+      'name' => 'XGOne',
+      'applicationCategory' => 'BusinessApplication',
+      'applicationSubCategory' => 'Construction project management software',
+      'operatingSystem' => 'Web, Android, iOS',
+      'url' => $siteUrl,
+      'description' => 'Construction project management software to manage projects, site teams, labour, timesheets, job costs, materials and daily progress from one customisable platform.',
+      'publisher' => ['@id' => $siteUrl . '#organization'],
+    ],
+    [
+      '@type' => 'FAQPage',
+      'mainEntity' => array_map(function ($qa) {
+        return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
+      }, $faqs),
+    ],
+  ],
+], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -503,12 +563,9 @@ require_once __DIR__ . '/db.php';   // for LOC_RETENTION_DAYS
           <h2>Common questions</h2>
         </div>
         <div class="faq-list">
-          <details class="reveal"><summary>What is XGOne?</summary><p>XGOne is an all-in-one business management platform from XGTECH Ltd. It brings projects, workforce, stock, customers, marketing and finance together in one system.</p></details>
-          <details class="reveal"><summary>Who is XGOne for?</summary><p>It is built for construction, property management, field service, engineering and facilities management businesses — especially teams split between the office, the warehouse and the field.</p></details>
-          <details class="reveal"><summary>Can I use it on mobile?</summary><p>Yes. XGOne is available on web and mobile, so your team can access it anytime, anywhere.</p></details>
-          <details class="reveal"><summary>Can it be customised for my business?</summary><p>Yes. XGOne offers custom modules so the system can fit the way your business works.</p></details>
-          <details class="reveal"><summary>Is my data secure?</summary><p>XGOne uses secure cloud hosting with daily backups to help protect your business data.</p></details>
-          <details class="reveal"><summary>Which languages are supported?</summary><p>XGOne is available in English, Arabic and additional languages.</p></details>
+<?php foreach ($faqs as [$q, $a]): ?>
+          <details class="reveal"><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details>
+<?php endforeach; ?>
         </div>
       </div>
     </section>

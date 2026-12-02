@@ -2,13 +2,17 @@
 require __DIR__ . '/db.php';
 $static = defined('XG_STATIC');            // GitHub Pages (HTML-only) build
 $home   = $static ? 'index.html' : 'index.php';
+require __DIR__ . '/site.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy | XGTECH Ltd</title>
-  <meta name="description" content="How XGTECH Ltd collects, uses and protects your personal data.">
+  <title>Privacy Policy | XGOne</title>
+  <meta name="description" content="How XGTECH Ltd collects, uses and protects your personal data on the XGOne website.">
+  <link rel="canonical" href="<?= $siteUrl ?>privacy.html">
+  <meta property="og:site_name" content="<?= $siteName ?>">
+  <link rel="icon" type="image/png" href="xgone-logo.png">
   <style>
     :root{--navy:#06265d;--navy2:#03183e;--green:#65b51c;--ink:#14213b;--muted:#586579;--line:#e4e9f1;--pale:#f4f7fb}
     *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
