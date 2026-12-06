@@ -5,12 +5,12 @@ $home   = $static ? 'index.html' : 'index.php';
 require __DIR__ . '/site.php';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | XGOne</title>
   <meta name="description" content="How XGTECH Ltd collects, uses and protects your personal data on the XGOne website.">
-  <link rel="canonical" href="<?= $siteUrl ?>privacy.html">
+  <link rel="canonical" href="<?= $siteUrl . ($static ? 'privacy.html' : 'privacy.php') ?>">
   <meta property="og:site_name" content="<?= $siteName ?>">
   <link rel="icon" type="image/png" href="xgone-logo.png">
   <style>

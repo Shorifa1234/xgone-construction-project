@@ -1,0 +1,56 @@
+# XGOne live site (Apache). SEO + security rules.
+# NOTE: if the server already has a .htaccess, merge these rules into it instead of overwriting.
+
+DirectoryIndex index.php
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. One address only: https + no www (301 = permanent)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://constructionprojectmanagementsoftware.com%{REQUEST_URI} [L,R=301]
+
+  # 2. /index.php -> /  (only when typed in the address, not the internal DirectoryIndex)
+  RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+  RewriteRule ^index\.php$ / [L,R=301]
+
+  # 3. Old copies of the home page -> home page
+  RewriteRule ^(xgone-original\.php|docs(/.*)?)$ / [L,R=301]
+
+  # 4. Private / internal files: pretend they do not exist
+  RewriteRule ^(\.git|email-template)(/|$) - [R=404,L]
+  RewriteRule ^(README\.md|\.gitignore|instruction\.txt|config(\.example)?\.php|db\.php|mailer\.php|site\.php|build-static\.php|auto-deploy\.ps1)$ - [R=404,L]
+  RewriteRule \.(rar|zip|7z|tar|gz|log|md|ps1)$ - [R=404,L]
+</IfModule>
+
+# Admin page must never appear in Google
+<Files "admin-locations.php">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+  </IfModule>
+</Files>
+
+# Compression (smaller, faster pages)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Force HTTPS in browsers for a year
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>

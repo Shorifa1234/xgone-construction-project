@@ -49,4 +49,13 @@ foreach ($urls as $loc => $prio) {
 }
 file_put_contents("$out/sitemap.xml", $xml . "</urlset>\n");
 echo "built docs/robots.txt and docs/sitemap.xml\n";
+
+// Same files for the live PHP site (Apache serves the project root, where pages end in .php)
+file_put_contents("$root/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: {$siteUrl}sitemap.xml\n");
+$xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+foreach ([$siteUrl => '1.0', $siteUrl . 'privacy.php' => '0.3'] as $loc => $prio) {
+  $xml .= "  <url><loc>" . htmlspecialchars($loc) . "</loc><lastmod>$today</lastmod><priority>$prio</priority></url>\n";
+}
+file_put_contents("$root/sitemap.xml", $xml . "</urlset>\n");
+echo "built robots.txt and sitemap.xml (live site)\n";
 echo "done\n";

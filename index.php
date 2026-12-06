@@ -83,12 +83,12 @@ $faqs = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Construction Project Management Software | XGOne</title>
-  <meta name="description" content="XGOne is construction project management software for UK contractors. Manage projects, site teams, labour, timesheets, job costs, materials and daily progress in one place.">
+  <meta name="description" content="XGOne is construction project management software for UK contractors. Manage projects, site teams, timesheets, job costs and materials in one place.">
   <link rel="canonical" href="<?= $siteUrl ?>">
   <meta name="robots" content="index, follow">
   <meta property="og:site_name" content="<?= $siteName ?>">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://constructionprojectmanagementsoftware.com/sitemap.xml
