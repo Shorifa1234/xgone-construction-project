@@ -16,8 +16,11 @@ $bookingUrl = 'https://www.xgtech.co.uk/booking.html';   // "Book a Demo" button
 if (!$static && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   foreach ($fields as $k => $v) { $fields[$k] = trim((string)($_POST[$k] ?? '')); }
 
-  if (!empty($_POST['website'])) {            // honeypot: bots fill this, people don't
+  require_once __DIR__ . '/config.php';
+  require_once __DIR__ . '/spam-guard.php';
+  if (spam_guard_is_bot($_POST)) {            // bot: show the normal "thank you", save and send nothing
     $sent = true;
+    $fields = array_map(function () { return ''; }, $fields);
   } else {
     if ($fields['name'] === '')                                  $errors[] = 'Please enter your name.';
     if (!filter_var($fields['email'], FILTER_VALIDATE_EMAIL))     $errors[] = 'Please enter a valid email address.';
@@ -607,6 +610,7 @@ $faqs = [
             <div class="field full"><label for="message">How can we help? *</label><textarea id="message" name="message" required placeholder="Tell us a little about your business and what you'd like to improve..."><?= e($fields['message']) ?></textarea></div>
           </div>
           <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<?php if (!$static) { require_once __DIR__ . '/spam-guard.php'; spam_guard_fields(); } ?>
           <div class="form-foot">
             <small>No obligation.<?= $static ? ' This opens your email app with your request filled in.' : '' ?> See our <a href="<?= $privacyUrl ?>">Privacy Policy</a>.</small>
             <button class="btn" type="submit">Request Your Free Demo →</button>
